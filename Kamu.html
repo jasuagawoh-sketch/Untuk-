@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 🎁✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #ffeff4 0%, #ffc3a0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Container Pembungkus */
+        .stage-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* TAMPILAN KADO (GIFT BOX) */
+        .gift-box-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-box-wrapper p.hint {
+            margin-top: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #d63031;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(214, 48, 49, 0.15);
+            animation: pulse-hint 1.5s infinite;
+        }
+
+        @keyframes pulse-hint {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .gift-box {
+            position: relative;
+            width: 150px;
+            height: 130px;
+            background: #ff4757;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Pita Vertikal Kado */
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: #ffeaa7;
+            border-radius: 2px;
+        }
+
+        /* Tutup Kado */
+        .gift-lid {
+            position: absolute;
+            top: -26px;
+            left: -10px;
+            width: 170px;
+            height: 30px;
+            background: #ff6b81;
+            border-radius: 8px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: all 0.6s ease;
+        }
+
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: #ffeaa7;
+        }
+
+        /* Pita Busur (Bow) */
+        .gift-bow {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 65px;
+            height: 32px;
+        }
+
+        .gift-bow::before, .gift-bow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            border: 5px solid #ffeaa7;
+            border-radius: 50% 50% 0 50%;
+        }
+
+        .gift-bow::before {
+            left: 0;
+            transform: rotate(45deg);
+        }
+
+        .gift-bow::after {
+            right: 0;
+            transform: rotate(-45deg) scaleX(-1);
+        }
+
+        /* TAMPILAN SURAT (LETTER CARD SIMPEL) */
+        .letter-card {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25);
+            border: 2px solid #ffffff;
+            text-align: center;
+            animation: popUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            width: 100%;
+        }
+
+        @keyframes popUp {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: pulse-heart 1.2s infinite;
+        }
+
+        @keyframes pulse-heart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .main-text {
+            color: #d63031;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .sub-text {
+            color: #636e72;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .btn-close {
+            background: linear-gradient(45deg, #ff7675, #d63031);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(214, 48, 49, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-close:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 22px rgba(214, 48, 49, 0.4);
+        }
+
+        /* PARTIKEL TERBANG (HATI & BINTANG) */
+        .particle {
+            position: absolute;
+            top: -20px;
+            user-select: none;
+            pointer-events: none;
+            animation: floatDown linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatDown {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stage-container">
+        <!-- Kotak Kado (Awal) -->
+        <div class="gift-box-wrapper" id="giftWrapper" onclick="openGift()">
+            <div class="gift-box">
+                <div class="gift-bow"></div>
+                <div class="gift-lid" id="giftLid"></div>
+            </div>
+            <p class="hint">Buka Kado 🎁✨</p>
+        </div>
+
+        <!-- Surat Simpel -->
+        <div class="letter-card" id="letterCard">
+            <div class="heart-icon">🌍💖</div>
+            <h1 class="main-text">You are my world</h1>
+            <p class="sub-text">Thank you for everything ✨</p>
+            <button class="btn-close" onclick="closeGift()">Tutup 💌</button>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            const giftWrapper = document.getElementById('giftWrapper');
+            const letterCard = document.getElementById('letterCard');
+
+            // Animasi tutup kado terangkat
+            document.getElementById('giftLid').style.transform = 'translateY(-60px) rotate(-15deg)';
+            giftWrapper.style.opacity = '0';
+            giftWrapper.style.transition = 'all 0.5s ease';
+
+            setTimeout(() => {
+                giftWrapper.style.display = 'none';
+                letterCard.style.display = 'block';
+                startSurpriseAnimation();
+            }, 400);
+        }
+
+        function closeGift() {
+            const giftWrapper = document.getElementById('giftWrapper');
+            const letterCard = document.getElementById('letterCard');
+
+            letterCard.style.display = 'none';
+            giftWrapper.style.display = 'flex';
+            giftWrapper.style.opacity = '1';
+            document.getElementById('giftLid').style.transform = 'translateY(0) rotate(0deg)';
+        }
+
+        function startSurpriseAnimation() {
+            const symbols = ['💖', '🌍', '✨', '💕', '⭐'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.classList.add('particle');
+                    p.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    p.style.fontSize = (Math.random() * 16 + 16) + 'px';
+                    document.body.appendChild(p);
+
+                    setTimeout(() => p.remove(), 5000);
+                }, i * 90);
+            }
+        }
+    </script>
+</body>
+</html>
